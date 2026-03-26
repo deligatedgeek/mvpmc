@@ -52,6 +52,7 @@
 #include "display.h"
 #include "bmp.h"
 #include "weather.h"
+#include "dlna.h"
 
 #include <vncviewer.h>
 #include <nano-X.h>
@@ -6980,6 +6981,13 @@ main_select_callback(mvp_widget_t *widget, char *item, void *key)
 		mvpw_focus(vnc_widget);
 		canvas = surface.wid;
 		break;
+	case MM_DLNA:
+		mvpw_hide(main_menu);
+		mvpw_hide(mvpmc_logo);
+
+		switch_gui_state(MVPMC_STATE_DLNA);
+		gui_mesg("DLNA Renderer", "DLNA Renderer Active\nWaiting for controller...");
+		break;
 	case MM_WEATHER:
 		if (gui_state != MVPMC_STATE_WEATHER ) {
 			switch_gui_state(MVPMC_STATE_WEATHER);
@@ -7103,6 +7111,8 @@ main_hilite_callback(mvp_widget_t *widget, char *item, void *key, bool hilite)
 		case MM_WEATHER:
 			mvpw_hide(weather_image);
 			break;
+		case MM_DLNA:
+			break;
 		}
 	}
 }
@@ -7132,6 +7142,8 @@ main_menu_items(void)
 	if (weather_location)
 		mvpw_add_menu_item(main_menu, "Weather",
 				   (void*)MM_WEATHER, &item_attr);
+	mvpw_add_menu_item(main_menu, "DLNA Renderer",
+			   (void*)MM_DLNA, &item_attr);
 	if (strnlen(vnc_server, 254))
 		mvpw_add_menu_item(main_menu, "VNC",
 			   (void*)MM_VNC, &item_attr);

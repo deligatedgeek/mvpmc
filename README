@@ -72,6 +72,40 @@ To build a cscope database, use the following command:
 	$ make cscope
 
 
+DLNA Media Renderer
+-------------------
+
+mvpmc includes a built-in DLNA Media Renderer that allows any DLNA controller
+(phone app, Plex, Jellyfin, BubbleUPnP, VLC, etc.) to discover the device on
+the network and push media streams to it for playback.
+
+The renderer starts automatically and advertises itself on the local network as
+"mvpmc DLNA" via SSDP multicast. It listens for UPnP control requests on port
+49152. When a controller sends a Play command, the DLNA renderer takes over the
+video pipeline from whatever mode is currently active.
+
+Since the MediaMVP hardware only decodes MPEG2/AC3, the renderer advertises
+limited protocol support via GetProtocolInfo:
+
+	- MPEG2 Program Stream (NTSC and PAL)
+	- MPEG2 Transport Stream
+	- MP3 audio
+
+DLNA-capable media servers (Plex, Jellyfin, etc.) will automatically transcode
+other formats to MPEG2 when streaming to this device.
+
+The DLNA renderer can also be selected from the main menu under
+"DLNA Renderer", which shows a status screen while waiting for a controller
+to connect.
+
+Supported SOAP actions:
+
+	AVTransport:        SetAVTransportURI, Play, Stop, Pause,
+	                    GetTransportInfo, GetPositionInfo
+	RenderingControl:   SetVolume, GetVolume, SetMute, GetMute
+	ConnectionManager:  GetProtocolInfo
+
+
 Getting Help
 ------------
 

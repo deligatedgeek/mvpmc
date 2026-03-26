@@ -84,6 +84,7 @@
 
 #include "display.h"
 #include "mclient.h"
+#include "dlna.h"
 
 char *version = NULL;
 char build_info[256];
@@ -1253,6 +1254,8 @@ mvpmc_main(int argc, char **argv)
 		pthread_create(&web_server_thread, &thread_attr_small,www_mvpmc_start, NULL);
 	}
 
+	dlna_init();
+
 	atexit(atexit_handler);
 
 	if (gui_init(mythtv_server, replaytv_server) < 0) {
@@ -1320,6 +1323,10 @@ switch_hw_state(mvpmc_state_t new)
 		break;
 	case MVPMC_STATE_WEATHER:
 		break;
+	case MVPMC_STATE_DLNA:
+	case MVPMC_STATE_DLNA_SHUTDOWN:
+		dlna_exit();
+		break;
 	}
 
 	hw_state = new;
@@ -1381,6 +1388,10 @@ atexit_handler(void)
 		break;
 	case MVPMC_STATE_WEATHER:
 		break;
+	case MVPMC_STATE_DLNA:
+	case MVPMC_STATE_DLNA_SHUTDOWN:
+		dlna_stop();
+		break;
 	}
 
 	switch (gui_state) {
@@ -1408,6 +1419,9 @@ atexit_handler(void)
 	case MVPMC_STATE_EMULATE_SHUTDOWN:
 		break;
 	case MVPMC_STATE_WEATHER:
+		break;
+	case MVPMC_STATE_DLNA:
+	case MVPMC_STATE_DLNA_SHUTDOWN:
 		break;
 	}
 

@@ -54,6 +54,8 @@ typedef enum {
 	MVPMC_STATE_EMULATE,		/**< hauppauge emulation */
 	MVPMC_STATE_EMULATE_SHUTDOWN,	/**< hauppauge emulation shutdown */
 	MVPMC_STATE_WEATHER,
+	MVPMC_STATE_DLNA,
+	MVPMC_STATE_DLNA_SHUTDOWN,
 } mvpmc_state_t;
 
 /**
@@ -185,6 +187,11 @@ extern video_callback_t file_functions;
  * Video playback functions for playing files from the filesystem via VLC
  */
 extern video_callback_t vlc_functions;
+
+/**
+ * Video playback functions for DLNA media renderer.
+ */
+extern video_callback_t dlna_functions;
 
 /**
  * Is a video currently playing?
@@ -595,6 +602,7 @@ enum {
 	MM_MCLIENT,
 	MM_EMULATE,
 	MM_WEATHER,
+	MM_DLNA,
 };
 
 extern int startup_selection;
